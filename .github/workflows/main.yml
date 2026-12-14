@@ -109,7 +109,7 @@ jobs:
           push: true
           tags: karkatinel/kittygram_frontend:latest
   # Gateway
-  build_gateway_and_push_to_docker_hub:
+  build_gateway_and_push_to_DockerHub:
     name: Push gateway Docker image to DockerHub
     runs-on: ubuntu-latest
     steps:
@@ -133,9 +133,9 @@ jobs:
   send_message:
     runs-on: ubuntu-latest
     needs:
-      - build_backend_and_push_to_docker_hub
-      - build_frontend_and_push_to_docker_hub
-      - build_gateway_and_push_to_docker_hub
+      - build_backend_and_push_to_DockerHub
+      - build_frontend_and_push_to_DockerHub
+      - build_gateway_and_push_to_DockerHub
     steps:
     - name: Send message
       uses: appleboy/telegram-action@master
